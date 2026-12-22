@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c13">
+  <title>Последний фонарь</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud" aria-label="Состояние героя">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>ПОСЛЕДНИЙ ФОНАРЬ</span></div>
+      <div class="charge-wrap">
+        <span class="charge-label">ЗАРЯД</span>
+        <div class="charge-track"><div id="charge-fill" class="charge-fill"></div></div>
+        <span id="charge-value" class="charge-value">100%</span>
+      </div>
+      <div class="resource-wrap"><span id="resource-label" class="resource-label">ИСКРЫ</span><div id="spark-count" class="spark-count"><span class="spark-symbol" aria-hidden="true"></span> <b>0 / 4</b></div></div>
+    </header>
+
+    <div id="play-layout" class="play-layout">
+    <section class="scene-frame" aria-label="Игровая сцена">
+      <canvas id="game" width="960" height="640" aria-label="Мрачный городской двор"></canvas>
+      <canvas id="fx-layer" width="960" height="640" aria-hidden="true"></canvas>
+      <div class="scene-vignette"></div>
+      <div id="scene-caption" class="scene-caption"><span class="caption-dot"></span> СТАРЫЙ ГОРОД · НОЧЬ</div>
+      <div id="mechanic-status" class="mechanic-status" hidden></div>
+      <div class="controls-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="or">или</span><span class="key arrow">↑</span><span class="key arrow">←</span><span class="key arrow">↓</span><span class="key arrow">→</span><span class="hint-text">движение</span><span class="hint-sep">·</span><span class="key">R</span><span class="hint-text">заново</span></div>
+      <div id="screen" class="screen screen-visible">
+        <div class="screen-card">
+          <div class="screen-emblem" aria-hidden="true"></div>
+          <p class="eyebrow">ЭКСПЕДИЦИЯ · 4 ЗОНЫ</p>
+          <h1 id="screen-title">Последний<br>фонарь</h1>
+          <p id="screen-copy">Выбери открытый путь.</p>
+          <div id="level-list" class="level-list"></div>
+          <button id="start-button" type="button">Войти во двор <span>→</span></button>
+          <div class="screen-foot">WASD / стрелки — идти <i>·</i> R — заново<br>Экспедиция: F — фонарь · Shift — луч · Z — импульс<br>Q — ложный огонёк · X — рывок · E — действие</div>
+        </div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <aside id="objective-panel" class="objective-panel" aria-label="Цели уровня">
+        <div class="objective-heading"><div><span id="objective-kicker" class="objective-kicker">ЗАДАЧА</span><h2 id="objective-title">Цели уровня</h2></div></div>
+        <p id="objective-context" class="objective-context"></p>
+        <ol id="objective-steps" class="objective-steps"></ol>
+      </aside>
+    </section>
+    </div>
+    <footer class="bottom-note"><span id="objective-label">ВЫБЕРИ УРОВЕНЬ</span><span>R · ЗАНОВО <span class="east-arrow">↻</span></span></footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
